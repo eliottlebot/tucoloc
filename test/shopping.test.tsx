@@ -11,7 +11,7 @@ const item = (name: string) => within(screen.getByRole('listitem', { name }))
 async function openShopping() {
   const clock = testClock(new Date('2026-11-07T17:00:00Z'))
   const opened = renderApp({ loggedInAs: ELIOTT.id, clock })
-  await opened.user.click(await screen.findByRole('button', { name: 'Courses' }))
+  await opened.user.click(await screen.findByRole('button', { name: 'Listes' }))
   await screen.findByRole('list', { name: 'Liste de courses' })
   return { ...opened, clock }
 }
@@ -37,7 +37,7 @@ test('a Flatmate adds Items; an empty one is not added, accents are removed', as
 test('an Item added on another phone appears without reload', async () => {
   const { backend } = await openShopping()
 
-  await backend.addShoppingItem({ name: 'Sopalin', addedAt: new Date('2026-11-07T16:00:00Z') })
+  await backend.addShoppingItem({ list: 'shopping', name: 'Sopalin', addedAt: new Date('2026-11-07T16:00:00Z') })
 
   expect(await screen.findByRole('listitem', { name: 'Sopalin' })).toBeInTheDocument()
 })

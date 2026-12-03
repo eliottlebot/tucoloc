@@ -15,7 +15,7 @@ export const cardIcon =
 export const screenActions = "mt-4 flex justify-end gap-1.5";
 
 /** A list of cards. */
-export const cardList = "m-0 mt-4.25 list-none p-0";
+export const cardList = "m-0 flex flex-col mt-4.25 list-none p-0 gap-2";
 
 /** A form field on one line: its name, then the field. */
 export const fieldInline = "flex items-center gap-3 text-30";

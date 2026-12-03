@@ -34,6 +34,19 @@
   --text-24: 24px;
   --text-30: 30px;
   --text-38: 38px;
+
+  /* A Shopping List Item's name wider than its line (`100cqw`) slides to its end, then jumps back to its start; one that fits stays put. */
+  --animate-marquee: marquee 8s ease-in-out infinite;
+  @keyframes marquee {
+    0%,
+    20% {
+      transform: translateX(0);
+    }
+    80%,
+    100% {
+      transform: translateX(min(0px, 100cqw - 100%));
+    }
+  }
 }
 
 /* The default look of plain elements; components style themselves with utilities. */

@@ -23,7 +23,7 @@ import {
   ScaleIcon,
   ScrollTextIcon,
 } from "./icons";
-import { ShoppingList } from "./ShoppingList";
+import { Lists } from "./Lists";
 import type { Clock } from "./clock";
 // Inlined in the bundle: without connection, a picture fetched from the server would not load either.
 import sadTuco from "./assets/sad_tuco.png?inline";
@@ -172,8 +172,8 @@ function LoginScreen({ backend, initialError, onLogin }: LoginProps) {
 const navButton =
   "grid size-16.5 place-items-center rounded-card bg-highlight p-0 text-card shadow-md transition-[background-color,scale] hover:bg-highlight/80 active:scale-90 active:bg-highlight/60";
 
-/** The home screen (tonight's Meal, Rooms), and the other screens of the bottom bar: Tricount (Expenses), Recettes (Recipes), Courses (Shopping List). */
-type Screen = "home" | "expenses" | "recipes" | "shopping";
+/** The home screen (tonight's Meal, Rooms), and the other screens of the bottom bar: Tricount (Expenses), Recettes (Recipes), Listes (Courses, Envies, A faire). */
+type Screen = "home" | "expenses" | "recipes" | "lists";
 
 function Home({
   backend,
@@ -236,9 +236,7 @@ function Home({
             flatmates={flatmates}
           />
         )}
-        {screen === "shopping" && (
-          <ShoppingList backend={backend} clock={clock} />
-        )}
+        {screen === "lists" && <Lists backend={backend} clock={clock} />}
       </main>
       <nav
         className="fixed inset-x-0 bottom-0 flex justify-center gap-5.5 bg-[linear-gradient(transparent,var(--color-background)_30%)] pt-4 pb-[calc(16px_+_env(safe-area-inset-bottom))]"
@@ -270,9 +268,9 @@ function Home({
         </button>
         <button
           className={navButton}
-          aria-label="Courses"
-          aria-current={screen === "shopping"}
-          onClick={() => setScreen("shopping")}
+          aria-label="Listes"
+          aria-current={screen === "lists"}
+          onClick={() => setScreen("lists")}
         >
           <ScrollTextIcon />
         </button>

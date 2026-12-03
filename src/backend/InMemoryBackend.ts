@@ -1,4 +1,4 @@
-import { ConnectionError, InvalidCredentialsError, MissingFlatmateError, type Backend, type Expense, type ExpenseChanges, type Flatmate, type Meal, type NewExpense, type NewRecipe, type NewSettlement, type NewShoppingItem, type Occupancy, type Photo, type Recipe, type RecipeChanges, type RoomId, type Session, type Settlement, type ShoppingItem, type Topic, type Unsubscribe } from './Backend'
+import { ConnectionError, InvalidCredentialsError, MissingFlatmateError, type Backend, type Expense, type ExpenseChanges, type Flatmate, type ListId, type Meal, type NewExpense, type NewRecipe, type NewSettlement, type NewShoppingItem, type Occupancy, type Photo, type Recipe, type RecipeChanges, type RoomId, type Session, type Settlement, type ShoppingItem, type Topic, type Unsubscribe } from './Backend'
 
 /** An account without a name has no Flatmate row. */
 type Account = { id: string; name?: string; email: string; password: string }
@@ -191,9 +191,9 @@ export class InMemoryBackend implements Backend {
     this.emit('shopping')
   }
 
-  async clearBoughtShoppingItems(): Promise<void> {
+  async clearBoughtShoppingItems(list: ListId): Promise<void> {
     this.failIfOffline()
-    this.shoppingItems = this.shoppingItems.filter((i) => i.boughtAt === null)
+    this.shoppingItems = this.shoppingItems.filter((i) => i.list !== list || i.boughtAt === null)
     this.emit('shopping')
   }
 
