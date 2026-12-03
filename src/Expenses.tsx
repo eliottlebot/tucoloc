@@ -5,7 +5,7 @@ import { ConfirmDialog } from './ConfirmDialog'
 import { CircleCheckIcon, CirclePlusIcon, CircleXIcon, PencilIcon, ScaleIcon } from './icons'
 import { plain } from './plain'
 import { useLive } from './useLive'
-import { actionButton, card, cardIcon, cardList, display, fieldInline, screenActions } from './ui'
+import { actionButton, card, cardIcon, cardList, fieldInline, screenActions } from './ui'
 import { Title } from './Title'
 
 /** "12,50 €"; with signDisplay 'exceptZero', "+12,50 €" and "-12,50 €". */
@@ -88,8 +88,8 @@ const tricountCard = `${card} mb-4.25 text-24`
 const cardDetail = 'm-0 mt-1.5 text-16'
 const cardActions = 'mt-2 flex justify-end gap-1.5'
 
-/** An Expense's label and amount, date, payer: Tricount figures, in the title font. */
-const expenseLine = `${display} m-0`
+/** An Expense's label and amount, date, payer. */
+const expenseLine = 'm-0'
 
 type Props = { backend: Backend; clock: Clock; me: Flatmate; flatmates: Flatmate[] | undefined }
 
@@ -215,7 +215,7 @@ function Balances({ expenses, flatmates, nameOf, onSettle }: BalancesProps) {
             {perFlatmate.map((b) => (
               <tr key={b.flatmateId}>
                 <th scope="row" className="px-0 py-0.5 text-left">{nameOf(b.flatmateId)}</th>
-                <td className={`px-0 py-0.5 text-left ${display} ${b.cents > 0 ? 'text-free' : b.cents < 0 ? 'text-action' : ''}`}>{formatEuros(b.cents, 'exceptZero')}</td>
+                <td className={`px-0 py-0.5 text-left ${b.cents > 0 ? 'text-free' : b.cents < 0 ? 'text-action' : ''}`}>{formatEuros(b.cents, 'exceptZero')}</td>
               </tr>
             ))}
           </tbody>
@@ -231,7 +231,7 @@ function Balances({ expenses, flatmates, nameOf, onSettle }: BalancesProps) {
         ) : (
           transfers.map((t) => (
             <p key={t.fromId + t.toId} className="m-0">
-              {nameOf(t.fromId)} doit <span className={display}>{formatEuros(t.cents)}</span> a {nameOf(t.toId)}
+              {nameOf(t.fromId)} doit {formatEuros(t.cents)} a {nameOf(t.toId)}
             </p>
           ))
         )}
@@ -251,7 +251,7 @@ function SettlementHistory({ settlements, nameOf, onDelete }: HistoryProps) {
           <li key={s.id} className={tricountCard}>
             {s.transfers.map((t) => (
               <p key={t.fromId + t.toId} className="m-0">
-                {nameOf(t.fromId)} a paye <span className={display}>{formatEuros(t.cents)}</span> a {nameOf(t.toId)}
+                {nameOf(t.fromId)} a paye {formatEuros(t.cents)} a {nameOf(t.toId)}
               </p>
             ))}
             <p className={cardDetail}>

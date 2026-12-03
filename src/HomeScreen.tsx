@@ -3,7 +3,7 @@ import type { Clock } from './clock'
 import { useTonightsMeal } from './Meal'
 import { formatNutrition } from './Recipes'
 import { Rooms } from './Rooms'
-import { card, display, photoThumb } from './ui'
+import { card, photoThumb } from './ui'
 import { useLive } from './useLive'
 import { Title } from './Title'
 
@@ -42,7 +42,7 @@ function TonightsMealCard({ backend, clock, flatmates }: MealProps) {
               recipe && <div className={`${photoThumb} flex-none`} />
             )}
             <div className="flex min-w-0 flex-1 flex-col">
-              <p className={`${display} m-0 text-24 wrap-anywhere text-highlight`}>{title}</p>
+              <p className="m-0 text-24 wrap-anywhere text-highlight">{title}</p>
               <p className="m-0 text-18 text-background">Choisie par {chosenBy}</p>
               {recipe && formatNutrition(recipe) && <p className="m-0 mt-auto text-16 text-background">{formatNutrition(recipe)}</p>}
             </div>

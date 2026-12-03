@@ -19,10 +19,9 @@
   --radius-button: 12px;
   --radius-field: 10px;
 
-  /* Titles and Tricount amounts. BBH Hegarty has no accented letters: the app writes and saves text without accents (see plain.ts).
-     Its only weight is 400: use it through `display` (src/ui.ts), never a faked bold. */
+  /* The Flatmate's name in the header, only. BBH Hegarty has no accented letters; its only weight is 400, never a faked bold. */
   --font-display: 'BBH Hegarty', 'Arial Black', system-ui, sans-serif;
-  /* Everything else: fields, labels, buttons, card text. */
+  /* All other text, titles included. */
   --font-text: 'Outfit', system-ui, sans-serif;
 
   /* Font sizes in px, named by their size; no line height, as in the mockups. */
@@ -70,8 +69,6 @@
 
   h1,
   h2 {
-    font-family: var(--font-display);
-    font-weight: 400;
     color: var(--color-action);
     text-align: center;
   }

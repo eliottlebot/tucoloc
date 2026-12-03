@@ -25,7 +25,6 @@ import {
 } from "./icons";
 import { ShoppingList } from "./ShoppingList";
 import type { Clock } from "./clock";
-import { display } from "./ui";
 // Inlined in the bundle: without connection, a picture fetched from the server would not load either.
 import sadTuco from "./assets/sad_tuco.png?inline";
 import pissedTuco from "./assets/pissed_tuco.png?inline";
@@ -197,7 +196,7 @@ function Home({
     <>
       <header className="relative flex justify-center">
         <button
-          className={`${display} flex flex-col items-center bg-transparent p-0 text-38 leading-none text-action`}
+          className="flex flex-col items-center bg-transparent p-0 font-display text-38 font-normal leading-none text-action"
           aria-label={`${me.name.toUpperCase()}, accueil`}
           onClick={() => setScreen("home")}
         >

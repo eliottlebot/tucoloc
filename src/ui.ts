@@ -1,8 +1,5 @@
 /** Tailwind classes shared by several screens. Tokens (colors, radius, fonts, sizes) live in styles.css. */
 
-/** The title font (BBH Hegarty) at its only weight: never a faked bold. */
-export const display = "font-display font-normal";
-
 /** Blue card. */
 export const card = "rounded-card bg-card p-4.5 text-on-card shadow-md";
 

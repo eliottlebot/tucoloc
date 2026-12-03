@@ -6,7 +6,7 @@ import { CircleCheckIcon, CirclePlusIcon, CircleXIcon, PencilIcon, TrashIcon } f
 import { TonightsMeal, useTonightsMeal } from './Meal'
 import { plain } from './plain'
 import { useLive } from './useLive'
-import { actionButton, card, cardIcon, cardList, display, fieldInline, photoThumb, screenActions } from './ui'
+import { actionButton, card, cardIcon, cardList, fieldInline, photoThumb, screenActions } from './ui'
 import { Title } from './Title'
 
 /** Nutrition values per portion, in the order and with the letters shown: "P: 43g G: 160g L: 20g". */
@@ -100,7 +100,7 @@ export function Recipes({ backend, clock, me, flatmates }: Props) {
                 onClick={() => openRecipeById(r.id)}
               >
                 {r.photo?.url ? <img className={`${photoThumb} row-span-2`} src={r.photo.url} alt={r.title} /> : <span className={`${photoThumb} row-span-2`} />}
-                <span className={`${display} text-24 wrap-anywhere text-highlight`}>{r.title}</span>
+                <span className="text-24 wrap-anywhere text-highlight">{r.title}</span>
                 {formatNutrition(r) && <span className="self-end text-16 text-background">{formatNutrition(r)}</span>}
               </button>
               {!meal && (
@@ -150,8 +150,8 @@ function RecipeView({ recipe, nameOf, onBack, onEdit, onDelete }: ViewProps) {
   )
 }
 
-/** A field's name in the Recipe form, in the title font. */
-const fieldName = `${display} label-text flex-none`
+/** A field's name in the Recipe form. */
+const fieldName = 'label-text flex-none'
 
 type FormProps = {
   backend: Backend
