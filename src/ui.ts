@@ -1,8 +1,5 @@
 /** Tailwind classes shared by several screens. Tokens (colors, radius, fonts, sizes) live in styles.css. */
 
-/** The title font (BBH Hegarty) at its only weight: never a faked bold. */
-export const display = "font-display font-normal";
-
 /** Blue card. */
 export const card = "rounded-card bg-card p-4.5 text-on-card shadow-md";
 
@@ -18,7 +15,7 @@ export const cardIcon =
 export const screenActions = "mt-4 flex justify-end gap-1.5";
 
 /** A list of cards. */
-export const cardList = "m-0 mt-4.25 list-none p-0";
+export const cardList = "m-0 flex flex-col mt-4.25 list-none p-0 gap-2";
 
 /** A form field on one line: its name, then the field. */
 export const fieldInline = "flex items-center gap-3 text-30";

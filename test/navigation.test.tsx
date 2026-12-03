@@ -27,7 +27,7 @@ test('the Accueil button of the bottom bar leads back home', async () => {
   const { user } = renderApp({ loggedInAs: ELIOTT.id })
   const bar = within(await screen.findByRole('navigation'))
 
-  await user.click(bar.getByRole('button', { name: 'Courses' }))
+  await user.click(bar.getByRole('button', { name: 'Listes' }))
   await screen.findByRole('list', { name: 'Liste de courses' })
 
   await user.click(bar.getByRole('button', { name: 'Accueil' }))

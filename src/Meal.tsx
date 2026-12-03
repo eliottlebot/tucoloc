@@ -3,7 +3,7 @@ import type { Backend, Day, Flatmate, Meal, Recipe } from "./backend/Backend";
 import type { Clock } from "./clock";
 import { CircleMinusIcon, CirclePlusIcon } from "./icons";
 import { plain } from "./plain";
-import { card, cardIcon, display } from "./ui";
+import { card, cardIcon } from "./ui";
 import { useLive } from "./useLive";
 
 const parisParts = (moment: Date) =>
@@ -60,7 +60,7 @@ export function useTonightsMeal(
 }
 
 /** The dish chosen tonight, yellow in the card. */
-const dish = `${display} block text-24 text-highlight`;
+const dish = "block text-24 text-highlight";
 
 type Props = {
   backend: Backend;

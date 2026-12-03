@@ -1,5 +1,5 @@
 /**
- * Text without accents, as the design font (BBH Hegarty) has none: "Crème brûlée, œufs" → "Creme brulee, oeufs".
+ * Text without accents, as the former title font (BBH Hegarty) had none: "Crème brûlée, œufs" → "Creme brulee, oeufs".
  * Applied to what a Flatmate types, before it is saved, and to the dates the app writes out.
  */
 export const plain = (text: string) =>

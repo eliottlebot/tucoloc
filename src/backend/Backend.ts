@@ -66,10 +66,13 @@ export type RecipeChanges = Pick<Recipe, 'title' | 'text' | 'link' | 'photo' | '
 /** Tonight's dish for the whole Flatshare: a Recipe or free text, exactly one of the two. */
 export type Meal = { recipeId: string | null; text: string | null; setBy: string; setAt: Date }
 
-/** A line of the shared Shopping List; boughtAt is null while it is still to buy. */
-export type ShoppingItem = { id: string; name: string; addedAt: Date; boughtAt: Date | null }
+/** The three shared Lists: Courses (the Shopping List), Envies, A faire. */
+export type ListId = 'shopping' | 'wishes' | 'todo'
 
-export type NewShoppingItem = Pick<ShoppingItem, 'name' | 'addedAt'>
+/** A line of one of the Lists; boughtAt (done, for a task) is null while it is still to buy or to do. */
+export type ShoppingItem = { id: string; list: ListId; name: string; addedAt: Date; boughtAt: Date | null }
+
+export type NewShoppingItem = Pick<ShoppingItem, 'list' | 'name' | 'addedAt'>
 
 /** What kind of data changed; listeners refetch that data. */
 export type Topic = 'flatmates' | 'occupancies' | 'expenses' | 'settlements' | 'recipes' | 'meal' | 'shopping'
@@ -105,13 +108,14 @@ export interface Backend {
   /** Replaces the Meal. */
   setMeal(meal: Meal): Promise<void>
   clearMeal(): Promise<void>
+  /** The Items of every List. */
   listShoppingItems(): Promise<ShoppingItem[]>
   addShoppingItem(item: NewShoppingItem): Promise<void>
   /** boughtAt null puts the Item back to buy. */
   setShoppingItemBought(id: string, boughtAt: Date | null): Promise<void>
   deleteShoppingItem(id: string): Promise<void>
-  /** Removes every bought Item; the ones still to buy stay. */
-  clearBoughtShoppingItems(): Promise<void>
+  /** Removes every bought Item of that List; the ones still to buy, and the other Lists, stay. */
+  clearBoughtShoppingItems(list: ListId): Promise<void>
   /** Calls onChange whenever data changes, on this device or another one. */
   subscribe(onChange: (topic: Topic) => void): Unsubscribe
 }
