@@ -148,7 +148,7 @@ export function Expenses({ backend, clock, me, flatmates }: Props) {
           })
         }
       />
-      <Title>Depenses</Title>
+      <Title>Dépenses</Title>
       <ul className={cardList}>
         {[...expenses].sort(newestFirst).map((e) => (
           <ExpenseItem
@@ -209,7 +209,7 @@ function Balances({ expenses, flatmates, nameOf, onSettle }: BalancesProps) {
   const transfers = suggestedTransfers(perFlatmate)
   return (
     <>
-      <section aria-label="Soldes" className={`${tricountCard} flex items-center gap-3`}>
+      <section aria-label="Soldes" className="flex items-center gap-3 rounded-card bg-on-card p-4 text-24">
         <table className="flex-1 border-collapse">
           <tbody>
             {perFlatmate.map((b) => (
@@ -224,7 +224,7 @@ function Balances({ expenses, flatmates, nameOf, onSettle }: BalancesProps) {
           <ScaleIcon />
         </button>
       </section>
-      <Title>Virements</Title>
+      <Title>Virements proposés</Title>
       <section aria-label="Virements" className={tricountCard}>
         {transfers.length === 0 ? (
           <p className="m-0">Tout le monde est a jour.</p>
