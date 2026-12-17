@@ -18,6 +18,7 @@ import { Expenses } from "./Expenses";
 import { LogOutIcon, ScaleIcon, ScrollTextIcon } from "./icons";
 import { Lists } from "./Lists";
 import { Snow } from "./Snow";
+import { Splash } from "./Splash";
 import type { Clock } from "./clock";
 // Inlined in the bundle: without connection, a picture fetched from the server would not load either.
 import sadTuco from "./assets/sad_tuco.png?inline";
@@ -79,8 +80,10 @@ export function App({ backend: server, clock }: Props) {
   return (
     <>
       <Snow />
+      <Splash />
       {!connected && <OfflineBanner />}
-      {screen}
+      {/* Mounted once: the first screen appears as the splash fades, later screens just show. */}
+      <div className="motion-safe:animate-appear">{screen}</div>
     </>
   );
 }

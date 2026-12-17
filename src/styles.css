@@ -34,6 +34,28 @@
   --text-30: 30px;
   --text-38: 38px;
 
+  /* Opening the app: the logo zooms out from big and blurry into place, holds, then the splash fades out as the screen under it appears (src/Splash.tsx, App). */
+  --animate-splash-logo: splash-logo 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-splash-out: splash-out 0.4s ease-in 1.2s both;
+  --animate-appear: appear 0.5s ease-out 1.2s both;
+  @keyframes splash-logo {
+    from {
+      opacity: 0;
+      transform: scale(4);
+      filter: blur(8px);
+    }
+  }
+  @keyframes splash-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* A snowflake falls from above the screen to below it, turning; each one sets its own duration and delay (src/Snow.tsx). */
   --animate-snowfall: snowfall linear infinite;
   @keyframes snowfall {
