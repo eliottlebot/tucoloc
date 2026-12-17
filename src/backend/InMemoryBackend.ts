@@ -1,4 +1,4 @@
-import { ConnectionError, InvalidCredentialsError, MissingFlatmateError, type Backend, type Expense, type ExpenseChanges, type Flatmate, type ListId, type Meal, type NewExpense, type NewRecipe, type NewSettlement, type NewShoppingItem, type Occupancy, type Photo, type Recipe, type RecipeChanges, type RoomId, type Session, type Settlement, type ShoppingItem, type Topic, type Unsubscribe } from './Backend'
+import { ConnectionError, InvalidCredentialsError, MissingFlatmateError, type Backend, type Expense, type ExpenseChanges, type Flatmate, type ListId, type NewExpense, type NewSettlement, type NewShoppingItem, type Session, type Settlement, type ShoppingItem, type Topic, type Unsubscribe } from './Backend'
 
 /** An account without a name has no Flatmate row. */
 type Account = { id: string; name?: string; email: string; password: string }
@@ -6,14 +6,9 @@ type Account = { id: string; name?: string; email: string; password: string }
 export class InMemoryBackend implements Backend {
   private accounts: Account[]
   private sessionFlatmateId: string | null
-  private occupancies: Occupancy[] = []
   private expenses: Expense[] = []
   private settlements: Settlement[] = []
   private settlementCount = 0
-  private recipes: Recipe[] = []
-  private recipeCount = 0
-  private photoCount = 0
-  private meal: Meal | null = null
   private shoppingItems: ShoppingItem[] = []
   private shoppingItemCount = 0
   private listeners = new Set<(topic: Topic) => void>()
@@ -54,28 +49,6 @@ export class InMemoryBackend implements Backend {
     return this.accounts.filter(hasFlatmate).map(toFlatmate)
   }
 
-  async listOccupancies(): Promise<Occupancy[]> {
-    this.failIfOffline()
-    return [...this.occupancies]
-  }
-
-  async occupy(room: RoomId, flatmateId: string, since: Date): Promise<void> {
-    this.failIfOffline()
-    await this.occupyUnannounced(room, flatmateId, since)
-    this.emit('occupancies')
-  }
-
-  /** Test helper: an Occupancy from another device whose live update hasn't arrived yet. */
-  async occupyUnannounced(room: RoomId, flatmateId: string, since: Date): Promise<void> {
-    this.occupancies = [...this.occupancies.filter((o) => o.room !== room), { room, flatmateId, since }]
-  }
-
-  async free(room: RoomId): Promise<void> {
-    this.failIfOffline()
-    this.occupancies = this.occupancies.filter((o) => o.room !== room)
-    this.emit('occupancies')
-  }
-
   async listExpenses(): Promise<Expense[]> {
     this.failIfOffline()
     return [...this.expenses]
@@ -114,58 +87,6 @@ export class InMemoryBackend implements Backend {
     this.failIfOffline()
     this.settlements = this.settlements.filter((s) => s.id !== id)
     this.emit('settlements')
-  }
-
-  async listRecipes(): Promise<Recipe[]> {
-    this.failIfOffline()
-    return [...this.recipes]
-  }
-
-  async createRecipe(recipe: NewRecipe): Promise<void> {
-    this.failIfOffline()
-    this.recipes = [...this.recipes, { ...recipe, id: `recipe-${++this.recipeCount}` }]
-    this.emit('recipes')
-  }
-
-  async updateRecipe(id: string, changes: RecipeChanges): Promise<void> {
-    this.failIfOffline()
-    this.recipes = this.recipes.map((r) => (r.id === id ? { ...r, ...changes } : r))
-    this.emit('recipes')
-  }
-
-  async deleteRecipe(id: string): Promise<void> {
-    this.failIfOffline()
-    this.recipes = this.recipes.filter((r) => r.id !== id)
-    this.emit('recipes')
-    // As the database does: the Meal goes with its Recipe.
-    if (this.meal?.recipeId === id) {
-      this.meal = null
-      this.emit('meal')
-    }
-  }
-
-  /** The url names the file, so tests can tell which photo shows. */
-  async uploadPhoto(file: Blob): Promise<Photo> {
-    this.failIfOffline()
-    const path = `photo-${++this.photoCount}`
-    return { path, url: `memory://${path}/${file instanceof File ? file.name : ''}` }
-  }
-
-  async getMeal(): Promise<Meal | null> {
-    this.failIfOffline()
-    return this.meal
-  }
-
-  async setMeal(meal: Meal): Promise<void> {
-    this.failIfOffline()
-    this.meal = meal
-    this.emit('meal')
-  }
-
-  async clearMeal(): Promise<void> {
-    this.failIfOffline()
-    this.meal = null
-    this.emit('meal')
   }
 
   async listShoppingItems(): Promise<ShoppingItem[]> {

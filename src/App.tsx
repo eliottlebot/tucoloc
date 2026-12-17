@@ -15,14 +15,7 @@ import { watchConnection } from "./backend/watchConnection";
 import { useLive } from "./useLive";
 import { HomeScreen } from "./HomeScreen";
 import { Expenses } from "./Expenses";
-import { Recipes } from "./Recipes";
-import {
-  HouseIcon,
-  LogOutIcon,
-  SaladIcon,
-  ScaleIcon,
-  ScrollTextIcon,
-} from "./icons";
+import { LogOutIcon, ScaleIcon, ScrollTextIcon } from "./icons";
 import { Lists } from "./Lists";
 import type { Clock } from "./clock";
 // Inlined in the bundle: without connection, a picture fetched from the server would not load either.
@@ -168,12 +161,12 @@ function LoginScreen({ backend, initialError, onLogin }: LoginProps) {
   );
 }
 
-/** The yellow buttons to the other screens, in the bottom bar. They shrink by 10% while pressed. */
+/** The yellow buttons to switch between Tricount and Listes, in the bottom bar. They shrink by 10% while pressed. */
 const navButton =
   "grid size-16.5 place-items-center rounded-card bg-highlight p-0 text-card shadow-md transition-[background-color,scale] hover:bg-highlight/80 active:scale-90 active:bg-highlight/60";
 
-/** The home screen (tonight's Meal, Rooms), and the other screens of the bottom bar: Tricount (Expenses), Recettes (Recipes), Listes (Courses, Envies, A faire). */
-type Screen = "home" | "expenses" | "recipes" | "lists";
+/** The home screen leads to Tricount (Expenses) and Listes (Courses, Envies, A faire). */
+export type Screen = "home" | "expenses" | "lists";
 
 function Home({
   backend,
@@ -192,6 +185,19 @@ function Home({
   );
   const me =
     flatmates?.find((f) => f.id === session.flatmate.id) ?? session.flatmate;
+  const logoutButton = (
+    <button
+      className="absolute top-6 right-0 bg-transparent p-0 text-action"
+      aria-label="Se deconnecter"
+      onClick={onLogout}
+    >
+      <LogOutIcon />
+    </button>
+  );
+  if (screen === "home")
+    return (
+      <HomeScreen me={me} onOpen={setScreen} logoutButton={logoutButton} />
+    );
   return (
     <>
       <header className="relative flex justify-center">
@@ -203,33 +209,11 @@ function Home({
           <img src="/logo.png" alt="" width={50} height={50} />
           <span>{me.name.toUpperCase()}</span>
         </button>
-        <button
-          className="absolute top-6 right-0 bg-transparent p-0 text-action"
-          aria-label="Se deconnecter"
-          onClick={onLogout}
-        >
-          <LogOutIcon />
-        </button>
+        {logoutButton}
       </header>
       <main>
-        {screen === "home" && (
-          <HomeScreen
-            backend={backend}
-            clock={clock}
-            me={me}
-            flatmates={flatmates}
-          />
-        )}
         {screen === "expenses" && (
           <Expenses
-            backend={backend}
-            clock={clock}
-            me={me}
-            flatmates={flatmates}
-          />
-        )}
-        {screen === "recipes" && (
-          <Recipes
             backend={backend}
             clock={clock}
             me={me}
@@ -244,27 +228,11 @@ function Home({
       >
         <button
           className={navButton}
-          aria-label="Accueil"
-          aria-current={screen === "home"}
-          onClick={() => setScreen("home")}
-        >
-          <HouseIcon />
-        </button>
-        <button
-          className={navButton}
           aria-label="Tricount"
           aria-current={screen === "expenses"}
           onClick={() => setScreen("expenses")}
         >
           <ScaleIcon />
-        </button>
-        <button
-          className={navButton}
-          aria-label="Recettes"
-          aria-current={screen === "recipes"}
-          onClick={() => setScreen("recipes")}
-        >
-          <SaladIcon />
         </button>
         <button
           className={navButton}

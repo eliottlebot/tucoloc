@@ -3,7 +3,7 @@
 /** Blue card. */
 export const card = "rounded-card bg-card p-4.5 text-on-card shadow-md";
 
-/** Red square button with a white icon: form and Recipe actions, the add button. Square: never squeezed by a full-width field next to it. */
+/** Red square button with a white icon: form actions, the add button. Square: never squeezed by a full-width field next to it. */
 export const actionButton =
   "inline-grid size-11 flex-none place-items-center rounded-button bg-action p-0 text-on-card";
 
@@ -11,7 +11,7 @@ export const actionButton =
 export const cardIcon =
   "grid flex-none place-items-center bg-transparent p-0 text-on-card";
 
-/** Close / save / edit / delete, top right of a form or a Recipe. */
+/** Close / save / edit / delete, top right of a form. */
 export const screenActions = "mt-4 flex justify-end gap-1.5";
 
 /** A list of cards. */
@@ -19,6 +19,3 @@ export const cardList = "m-0 flex flex-col mt-4.25 list-none p-0 gap-2";
 
 /** A form field on one line: its name, then the field. */
 export const fieldInline = "flex items-center gap-3 text-30";
-
-/** A Recipe's photo, or its empty square, in a card. */
-export const photoThumb = "size-25 rounded-photo bg-on-card/15 object-cover";

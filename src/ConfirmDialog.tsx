@@ -2,7 +2,7 @@ import { useId } from 'react'
 
 type Props = { question: string; confirmLabel: string; onConfirm: () => void; onCancel: () => void }
 
-/** Every delete (Expense, Recipe, Settlement) and recording a Settlement ask through this dialog first. */
+/** Every delete (Expense, Settlement) and recording a Settlement ask through this dialog first. */
 export function ConfirmDialog({ question, confirmLabel, onConfirm, onCancel }: Props) {
   const questionId = useId()
   return (

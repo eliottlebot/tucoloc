@@ -1,56 +1,29 @@
-import type { Backend, Flatmate } from './backend/Backend'
-import type { Clock } from './clock'
-import { useTonightsMeal } from './Meal'
-import { formatNutrition } from './Recipes'
-import { Rooms } from './Rooms'
-import { card, photoThumb } from './ui'
-import { useLive } from './useLive'
-import { Title } from './Title'
+import type { ReactNode } from 'react'
+import type { Screen } from './App'
+import type { Flatmate } from './backend/Backend'
 
-type Props = { backend: Backend; clock: Clock; me: Flatmate; flatmates: Flatmate[] | undefined }
+type Props = { me: Flatmate; onOpen: (screen: Screen) => void; logoutButton: ReactNode }
 
-/** The screen the app opens on: tonight's Meal and the Rooms. */
-export function HomeScreen({ backend, clock, me, flatmates }: Props) {
+/** Big yellow tile to Tricount or Listes; shrinks by 10% while pressed, like the bottom bar's buttons. */
+const tile =
+  'h-35 flex-1 rounded-card bg-highlight p-0 text-30 text-card shadow-md transition-[background-color,scale] hover:bg-highlight/80 active:scale-95 active:bg-highlight/60'
+
+/** The screen the app opens on, without header or bottom bar: the logo and the Flatmate's name, then Tricount and Listes. */
+export function HomeScreen({ me, onOpen, logoutButton }: Props) {
+  // #root's padding (16px top, 120px bottom) taken off the screen's height, so the content sits in the middle.
   return (
-    <>
-      <TonightsMealCard backend={backend} clock={clock} flatmates={flatmates} />
-      <Rooms backend={backend} clock={clock} me={me} flatmates={flatmates} />
-    </>
-  )
-}
-
-type MealProps = { backend: Backend; clock: Clock; flatmates: Flatmate[] | undefined }
-
-function TonightsMealCard({ backend, clock, flatmates }: MealProps) {
-  const meal = useTonightsMeal(backend, clock)
-  const recipes = useLive(backend, 'recipes', () => backend.listRecipes())
-  if (meal === undefined || !recipes || !flatmates) return null
-
-  const recipe = meal?.recipeId ? recipes.find((r) => r.id === meal.recipeId) : undefined
-  const title = recipe?.title ?? meal?.text
-  const chosenBy = meal && flatmates.find((f) => f.id === meal.setBy)?.name
-
-  return (
-    <section aria-label="Recette du jour">
-      <Title>Recette du jour</Title>
-      <div className={`${card} flex min-h-34 items-stretch gap-3.25`}>
-        {meal && title ? (
-          <>
-            {recipe?.photo?.url ? (
-              <img className={`${photoThumb} flex-none`} src={recipe.photo.url} alt={recipe.title} />
-            ) : (
-              recipe && <div className={`${photoThumb} flex-none`} />
-            )}
-            <div className="flex min-w-0 flex-1 flex-col">
-              <p className="m-0 text-24 wrap-anywhere text-highlight">{title}</p>
-              <p className="m-0 text-18 text-background">Choisie par {chosenBy}</p>
-              {recipe && formatNutrition(recipe) && <p className="m-0 mt-auto text-16 text-background">{formatNutrition(recipe)}</p>}
-            </div>
-          </>
-        ) : (
-          <p className="m-0 flex-1 self-center text-center text-20 text-background">Aucun plat choisi</p>
-        )}
+    <main className="relative flex min-h-[calc(100dvh-136px)] flex-col items-center justify-center">
+      {logoutButton}
+      <img src="/logo.png" alt="" width={100} height={100} />
+      <h1 className="m-0 mt-2 font-display text-38 font-normal leading-none">{me.name.toUpperCase()}</h1>
+      <div className="mt-15 flex w-full gap-6.5">
+        <button className={tile} onClick={() => onOpen('expenses')}>
+          Tricount
+        </button>
+        <button className={tile} onClick={() => onOpen('lists')}>
+          Listes
+        </button>
       </div>
-    </section>
+    </main>
   )
 }
