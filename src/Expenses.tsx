@@ -97,8 +97,8 @@ type Props = { backend: Backend; clock: Clock; me: Flatmate; flatmates: Flatmate
 type Confirmation = { question: string; confirmLabel: string; action: () => Promise<void> }
 
 export function Expenses({ backend, clock, me, flatmates }: Props) {
-  const expenses = useLive(backend, 'expenses', () => backend.listExpenses())
-  const settlements = useLive(backend, 'settlements', () => backend.listSettlements())
+  const expenses = useLive(backend, 'expenses')
+  const settlements = useLive(backend, 'settlements')
   // The form is closed, adding a new Expense, or editing this one.
   const [form, setForm] = useState<'closed' | 'new' | Expense>('closed')
   const [confirming, setConfirming] = useState<Confirmation | null>(null)

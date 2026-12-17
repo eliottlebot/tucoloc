@@ -2,7 +2,7 @@
 
 App: https://tucoloc.vercel.app
 
-French-only PWA for our Flatshare: Room Occupancy, Expenses, Recipes and Meal. Developer notes in `CLAUDE.md`.
+French-only PWA for our Flatshare: Expenses and the Lists (Courses, Envies, A faire). Developer notes in `CLAUDE.md`.
 
 ## Install on your phone
 

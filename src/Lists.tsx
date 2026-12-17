@@ -71,9 +71,7 @@ type Props = { backend: Backend; clock: Clock };
 
 /** The three shared Lists, one at a time, chosen with the pills. Deleting an Item asks nothing: it is one line of a list, not worth a confirmation. */
 export function Lists({ backend, clock }: Props) {
-  const allItems = useLive(backend, "shopping", () =>
-    backend.listShoppingItems(),
-  );
+  const allItems = useLive(backend, "shopping");
   const [list, setList] = useState(LISTS[0]);
   const [name, setName] = useState("");
   const [confirmingClear, setConfirmingClear] = useState(false);

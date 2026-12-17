@@ -15,7 +15,6 @@
   --color-photo-empty: #d9d9d9;
 
   --radius-card: 15px;
-  --radius-photo: 14px;
   --radius-button: 12px;
   --radius-field: 10px;
 
@@ -34,6 +33,17 @@
   --text-24: 24px;
   --text-30: 30px;
   --text-38: 38px;
+
+  /* A snowflake falls from above the screen to below it, turning; each one sets its own duration and delay (src/Snow.tsx). */
+  --animate-snowfall: snowfall linear infinite;
+  @keyframes snowfall {
+    from {
+      transform: translateY(-10vh) rotate(0deg);
+    }
+    to {
+      transform: translateY(110vh) rotate(360deg);
+    }
+  }
 
   /* A Shopping List Item's name wider than its line (`100cqw`) slides to its end, then jumps back to its start; one that fits stays put. */
   --animate-marquee: marquee 8s ease-in-out infinite;

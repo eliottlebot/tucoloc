@@ -8,9 +8,8 @@ test('a Flatmate logs in and lands on the home screen', async () => {
   await user.type(screen.getByLabelText('Mot de passe'), ELIOTT.password)
   await user.click(screen.getByRole('button', { name: 'Se connecter' }))
 
-  expect(await screen.findByRole('region', { name: 'WC' })).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Tricount' })).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Recettes' })).toBeInTheDocument()
+  expect(await screen.findByRole('button', { name: 'Tricount' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Listes' })).toBeInTheDocument()
 })
 
 test('wrong credentials are refused with a French message', async () => {
@@ -21,7 +20,7 @@ test('wrong credentials are refused with a French message', async () => {
   await user.click(screen.getByRole('button', { name: 'Se connecter' }))
 
   expect(await screen.findByRole('alert')).toHaveTextContent('Email ou mot de passe incorrect.')
-  expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Tricount' })).not.toBeInTheDocument()
 })
 
 test('logging out returns to the login screen', async () => {
@@ -30,14 +29,13 @@ test('logging out returns to the login screen', async () => {
   await user.click(await screen.findByRole('button', { name: 'Se deconnecter' }))
 
   expect(await screen.findByRole('button', { name: 'Se connecter' })).toBeInTheDocument()
-  expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Tricount' })).not.toBeInTheDocument()
 })
 
 test('a Flatmate already logged in skips the login screen', async () => {
   renderApp({ loggedInAs: ELIOTT.id })
 
-  expect(await screen.findByRole('region', { name: 'WC' })).toBeInTheDocument()
-  expect(screen.getByText('ELIOTT')).toBeInTheDocument()
+  expect(await screen.findByText('ELIOTT')).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Se connecter' })).not.toBeInTheDocument()
 })
 
@@ -49,7 +47,7 @@ test('an account with no Flatmate is refused with a French message', async () =>
   await user.click(screen.getByRole('button', { name: 'Se connecter' }))
 
   expect(await screen.findByRole('alert')).toHaveTextContent("Ce compte n'est pas encore configure dans Tucoloc.")
-  expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Tricount' })).not.toBeInTheDocument()
 })
 
 test('a session for an account with no Flatmate goes back to login with a French message', async () => {

@@ -1,6 +1,6 @@
 # Tucoloc
 
-A shared app for the people living together in one flatshare, to run their shared life: expenses and chores.
+A shared app for the people living together in one flatshare, to run their shared life: expenses and shared lists.
 
 ## Language
 
@@ -11,20 +11,6 @@ _Avoid_: Coloc, household, apartment, group
 **Flatmate**:
 A person who lives in the Flatshare and uses the app.
 _Avoid_: Colocataire, roommate, user, member
-
-**Room**:
-One of the two shared rooms whose occupancy is tracked: the WC and the Salle de bain. Fixed list.
-_Avoid_: Restroom, bathroom (ambiguous between the two)
-
-**Occupancy**:
-Whether a Room is currently occupied, and by which Flatmate.
-
-**Recipe**:
-A dish any Flatmate can add to the shared list and edit: title, free text, optional photo, optional nutrition values per portion (protéines, glucides, lipides, in grams).
-
-**Meal**:
-What the whole Flatshare eats together tonight: either a Recipe from the list or a free-text dish. One at a time.
-_Avoid_: Dinner, menu, repas
 
 **Expense**:
 Money one Flatmate (the payer) spent on a date for some of the Flatmates (the participants), described by a label and split equally between them. Records who created it, which may differ from the payer. Settled once a Settlement is recorded after it was created (whatever its date), and then read-only.

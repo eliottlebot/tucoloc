@@ -1,35 +1,29 @@
 import { screen, within } from '@testing-library/react'
 import { ELIOTT, renderApp } from './render'
 
-test('the app opens on the home screen, under a header with the Flatmate’s name', async () => {
-  renderApp({ loggedInAs: ELIOTT.id })
-
-  expect(await screen.findByRole('region', { name: 'WC' })).toBeInTheDocument()
-  expect(within(screen.getByRole('banner')).getByText('ELIOTT')).toBeInTheDocument()
-  expect(within(screen.getByRole('banner')).getByRole('button', { name: 'Se deconnecter' })).toBeInTheDocument()
-})
-
-test('the bottom bar leads to Tricount and Recettes, the header back home', async () => {
+test('the bottom bar switches between Tricount and Listes, the header leads back home', async () => {
   const { user } = renderApp({ loggedInAs: ELIOTT.id })
-  const bar = within(await screen.findByRole('navigation'))
+  await user.click(await screen.findByRole('button', { name: 'Tricount' }))
+  const bar = within(screen.getByRole('navigation'))
+  expect(await screen.findByRole('button', { name: 'Ajouter une depense' })).toBeInTheDocument()
+
+  await user.click(bar.getByRole('button', { name: 'Listes' }))
+  expect(await screen.findByRole('list', { name: 'Liste de courses' })).toBeInTheDocument()
 
   await user.click(bar.getByRole('button', { name: 'Tricount' }))
   expect(await screen.findByRole('button', { name: 'Ajouter une depense' })).toBeInTheDocument()
 
-  await user.click(bar.getByRole('button', { name: 'Recettes' }))
-  expect(await screen.findByRole('button', { name: 'Ajouter une recette' })).toBeInTheDocument()
-
   await user.click(within(screen.getByRole('banner')).getByRole('button', { name: 'ELIOTT, accueil' }))
-  expect(await screen.findByRole('region', { name: 'WC' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'ELIOTT' })).toBeInTheDocument()
+  expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
 })
 
-test('the Accueil button of the bottom bar leads back home', async () => {
+test('Tricount and Listes keep a header with the Flatmate’s name and the log out button', async () => {
   const { user } = renderApp({ loggedInAs: ELIOTT.id })
-  const bar = within(await screen.findByRole('navigation'))
 
-  await user.click(bar.getByRole('button', { name: 'Listes' }))
-  await screen.findByRole('list', { name: 'Liste de courses' })
+  await user.click(await screen.findByRole('button', { name: 'Listes' }))
 
-  await user.click(bar.getByRole('button', { name: 'Accueil' }))
-  expect(await screen.findByRole('region', { name: 'WC' })).toBeInTheDocument()
+  const header = within(screen.getByRole('banner'))
+  expect(header.getByText('ELIOTT')).toBeInTheDocument()
+  expect(header.getByRole('button', { name: 'Se deconnecter' })).toBeInTheDocument()
 })
