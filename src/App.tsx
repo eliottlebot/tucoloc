@@ -180,9 +180,11 @@ function Home({
   onLogout: () => void;
 }) {
   const [screen, setScreen] = useState<Screen>("home");
-  const flatmates = useLive(backend, "flatmates", () =>
-    backend.listFlatmates(),
-  );
+  const flatmates = useLive(backend, "flatmates");
+  // Loaded, and kept up to date, from the home screen on: Tricount and Listes open without waiting for the server.
+  useLive(backend, "expenses");
+  useLive(backend, "settlements");
+  useLive(backend, "shopping");
   const me =
     flatmates?.find((f) => f.id === session.flatmate.id) ?? session.flatmate;
   const logoutButton = (
