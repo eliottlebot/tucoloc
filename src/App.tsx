@@ -17,6 +17,7 @@ import { HomeScreen } from "./HomeScreen";
 import { Expenses } from "./Expenses";
 import { LogOutIcon, ScaleIcon, ScrollTextIcon } from "./icons";
 import { Lists } from "./Lists";
+import { Snow } from "./Snow";
 import type { Clock } from "./clock";
 // Inlined in the bundle: without connection, a picture fetched from the server would not load either.
 import sadTuco from "./assets/sad_tuco.png?inline";
@@ -77,6 +78,7 @@ export function App({ backend: server, clock }: Props) {
   }
   return (
     <>
+      <Snow />
       {!connected && <OfflineBanner />}
       {screen}
     </>
